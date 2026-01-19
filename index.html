@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="background-wrapper" id="bgWrapper">
+        <div class="theme-toggle">
+            <button id="themeBtn" aria-label="Toggle Theme">
+                <i class="ph ph-moon" id="themeIcon"></i>
+            </button>
+        </div>
+
+        <div class="container">
+            <header>
+                <h1>Weather Forecast</h1>
+                <p>Check the weather in your city</p>
+            </header>
+
+            <form id="searchForm" class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search city..." autocomplete="off">
+                <button type="submit" aria-label="Search">
+                    <i class="ph ph-magnifying-glass"></i>
+                </button>
+            </form>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+            </div>
+
+            <div id="error" class="error hidden">
+                <p id="errorMessage">City not found</p>
+            </div>
+
+            <div id="weatherCard" class="weather-card hidden">
+                <div class="card-glass">
+                    <h2 id="cityName" class="reveal-element delay-1">City Name</h2>
+                    <p id="weatherDesc" class="reveal-element delay-2">Description</p>
+
+                    <div class="weather-icon-container reveal-element delay-3">
+                        <i id="weatherIcon" class="ph ph-cloud"></i>
+                    </div>
+
+                    <div class="temperature reveal-element delay-4">
+                        <span id="tempValue">0</span>°
+                    </div>
+
+                    <div class="details reveal-element delay-5">
+                        <div class="detail-item">
+                            <i class="ph ph-drop"></i>
+                            <div>
+                                <span class="label">Humidity</span>
+                                <span id="humidityValue" class="value">0%</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="ph ph-wind"></i>
+                            <div>
+                                <span class="label">Wind Speed</span>
+                                <span id="windValue" class="value">0 km/h</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Powered by Open-Meteo</p>
+        </footer>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+
+</html>
